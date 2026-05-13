@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Janani</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ffd6e7,#ffeef5,#f7d9ff);
+position:relative;
+}
+.container{
+text-align:center;
+padding:30px;
+background:rgba(255,255,255,0.25);
+backdrop-filter:blur(12px);
+border-radius:30px;
+box-shadow:0 10px 40px rgba(255,105,180,0.3);
+width:90%;
+max-width:500px;
+animation:fadeIn 2s ease;
+}
+h1{
+font-size:3rem;
+color:#ff4fa3;
+margin-bottom:15px;
+}
+p{
+font-size:1.2rem;
+color:#555;
+margin-top:10px;
+}
+.heart{
+position:absolute;
+color:#ff69b4;
+font-size:20px;
+animation:float 6s linear infinite;
+opacity:0.7;
+}
+button{
+margin-top:25px;
+padding:12px 25px;
+border:none;
+border-radius:50px;
+background:#ff4fa3;
+color:white;
+font-size:1rem;
+cursor:pointer;
+transition:0.3s;
+}
+button:hover{
+transform:scale(1.1);
+background:#ff2d8d;
+}
+@keyframes float{
+0%{
+transform:translateY(100vh) scale(0);
+opacity:0;
+}
+50%{
+opacity:0.8;
+}
+100%{
+transform:translateY(-10vh) scale(1);
+opacity:0;
+}
+}
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+.music{
+margin-top:20px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Happy Birthday Janani 🤍</h1>
+<p>Wish you happy birthday Janani 🤍<br>
+May your life become as beautiful as you like.</p>
+
+<button onclick="showMessage()">Open Surprise ✨</button>
+
+<p id="surprise" style="display:none;margin-top:20px;color:#ff2d8d;font-weight:600;">
+You are special, precious and beautiful 🌸
+</p>
+
+<div class="music">
+<audio controls autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=beautiful-piano-ambient-110624.mp3" type="audio/mpeg">
+</audio>
+</div>
+</div>
+
+<script>
+function showMessage(){
+document.getElementById('surprise').style.display='block';
+}
+
+function createHeart(){
+const heart=document.createElement('div');
+heart.classList.add('heart');
+heart.innerHTML='🤍';
+heart.style.left=Math.random()*100+'vw';
+heart.style.animationDuration=Math.random()*3+3+'s';
+heart.style.fontSize=Math.random()*20+10+'px';
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+</html>
